@@ -1490,6 +1490,113 @@ section[id] {
   box-shadow: 4px 4px 0 var(--ink);
 }
 
+/* ---- E2. Resume PDF Modal Viewer ---- */
+.bkm-resume-lb {
+  padding: clamp(10px, 2.2vw, 22px);
+}
+
+.bkm-modal-sheet.bkm-resume-modal {
+  width: min(960px, 100%);
+  height: min(90vh, 920px);
+  height: min(90dvh, 920px);
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+}
+
+.bkm-resume-topbar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  background: var(--butter);
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.bkm-resume-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 0;
+  margin-right: auto;
+}
+
+.bkm-resume-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bkm-resume-ctrl {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 13px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.bkm-resume-ctrl:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bkm-resume-close {
+  flex: none;
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+.bkm-resume-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--paper-alt);
+  padding: 20px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bkm-resume-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: fit-content;
+  min-width: 100%;
+}
+
+.bkm-resume-page {
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 5px 6px 0 rgba(12, 12, 16, 0.22);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.bkm-resume-page canvas {
+  display: block;
+}
+
+.bkm-resume-state {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+}
+
 /* ---- F. Contact (Bunkum Weird Brief CTA) + G. Footer (Bunkum Badge Strip) ---- */
 .bkm-foot {
   position: relative;
@@ -1970,6 +2077,39 @@ section[id] {
   }
   .bkm-exp-img {
     height: 150px;
+  }
+  .bkm-resume-lb {
+    padding: 8px;
+  }
+  .bkm-modal-sheet.bkm-resume-modal {
+    height: 92dvh;
+    border-radius: 16px;
+  }
+  .bkm-resume-topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .bkm-resume-status {
+    order: 1;
+    font-size: 10px;
+    flex: 1 1 auto;
+  }
+  .bkm-resume-close {
+    order: 2;
+  }
+  .bkm-resume-controls {
+    order: 3;
+    width: 100%;
+    gap: 6px;
+  }
+  .bkm-resume-ctrl {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    font-size: 12px;
+    height: 36px;
+  }
+  .bkm-resume-viewport {
+    padding: 12px 10px;
   }
   .bkm-arch {
     height: clamp(420px, 64vh, 520px);

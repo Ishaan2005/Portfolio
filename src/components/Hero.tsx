@@ -7,7 +7,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, FileText } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { PROFILE } from '../data/portfolioData';
 import {
@@ -45,12 +45,13 @@ import {
 
 interface HeroProps {
   onExploreProjects: () => void;
+  onOpenResume: () => void;
   onSay: (text: string) => void;
 }
 
 type El = HTMLElement | SVGElement;
 
-export function Hero({ onExploreProjects, onSay }: HeroProps) {
+export function Hero({ onExploreProjects, onOpenResume, onSay }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const wordRef = useRef<HTMLDivElement | null>(null);
   const lastWordRef = useRef<HTMLDivElement | null>(null);
@@ -491,6 +492,16 @@ export function Hero({ onExploreProjects, onSay }: HeroProps) {
               <GithubIcon size={16} />
               <span>GitHub</span>
             </a>
+            <button
+              type="button"
+              className="bkm-btn bkm-btn-secondary"
+              data-magnet=""
+              data-cursor="Resume"
+              onClick={onOpenResume}
+            >
+              <FileText size={16} aria-hidden="true" />
+              <span>Resume</span>
+            </button>
           </div>
         </div>
 

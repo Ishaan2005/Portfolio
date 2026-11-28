@@ -12,6 +12,7 @@ import { FeaturedProjects } from './components/FeaturedProjects';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
+import { Resume } from './components/Resume';
 import { WorkExperience } from './components/WorkExperience';
 import { THEMES, nextTheme } from './components/bunkum/bunkumEngine';
 import { FONTS } from './components/bunkum/bunkumFonts';
@@ -19,6 +20,7 @@ import { FONTS } from './components/bunkum/bunkumFonts';
 export function App() {
   const [themeIdx, setThemeIdx] = useState(0);
   const [toast, setToast] = useState({ text: '', on: false });
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   const themeIdxRef = useRef(0);
   const toastTimer = useRef(0);
@@ -173,6 +175,7 @@ export function App() {
       <main>
         <Hero
           onExploreProjects={() => scrollToSection('archive')}
+          onOpenResume={() => setResumeOpen(true)}
           onSay={say}
         />
 
@@ -186,6 +189,12 @@ export function App() {
       </main>
 
       <Footer onBackToTop={() => scrollToSection('hero')} />
+
+      <Resume
+        isOpen={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+        onSay={say}
+      />
 
       <div
         className="bkm-toast"

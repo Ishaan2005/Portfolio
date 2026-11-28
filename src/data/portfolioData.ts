@@ -8,6 +8,15 @@ import type {
 
 const asset = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
 
+export const RESUME_PDF_URL =
+  'https://fosjlecqhcjvsexqptmk.supabase.co/storage/v1/object/public/resume/resume.pdf';
+
+export const RESUME_DOWNLOAD_FILENAME = 'Ishaan_Bhimajiyani_Resume.pdf';
+
+export function getCacheBustedResumeUrl(): string {
+  return `${RESUME_PDF_URL}?t=${Date.now()}`;
+}
+
 export const PROFILE = {
   name: 'Ishaan Bhimajiyani',
   shortName: 'ISHAAN',

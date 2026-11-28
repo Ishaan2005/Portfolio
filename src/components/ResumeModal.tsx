@@ -1,7 +1,14 @@
 import { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
-import { EDUCATION, PROFILE, PROJECTS, WORK_EXPERIENCE } from '../data/portfolioData';
+import {
+  EDUCATION,
+  PROFILE,
+  PROJECTS,
+  RESUME_DOWNLOAD_FILENAME,
+  WORK_EXPERIENCE,
+  getCacheBustedResumeUrl,
+} from '../data/portfolioData';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -220,6 +227,17 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             borderTop: '2px dashed rgba(12, 12, 16, 0.25)',
           }}
         >
+          <a
+            href={getCacheBustedResumeUrl()}
+            download={RESUME_DOWNLOAD_FILENAME}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bkm-btn bkm-btn-cobalt"
+            style={{ height: 40, fontSize: 13 }}
+          >
+            <Download size={15} />
+            <span>Download PDF</span>
+          </a>
           <a
             href={PROFILE.linkedinUrl}
             target="_blank"
