@@ -27,7 +27,7 @@ export const PROFILE = {
   email: 'ishaanbhimaji@gmail.com',
   githubUrl: 'https://github.com/Ishaan2005',
   linkedinUrl: 'https://www.linkedin.com/in/ishaan-bhimajiyani/',
-  portraitHero: asset('front.jpeg'),
+  portraitHero: asset('grad1.jpeg'),
   portraitAbout: asset('Ishaan.jpeg'),
 };
 
